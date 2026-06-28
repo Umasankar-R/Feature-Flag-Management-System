@@ -1,0 +1,13 @@
+import pool from "./db.js";
+
+export const testDbConnection = async () => {
+  try {
+    const result = await pool.query("SELECT NOW()");
+
+    console.log("Database Connected");
+    console.log(result.rows[0]);
+  } catch (error) {
+    console.error("Database Connection Failed");
+    console.error(error.message);
+  }
+};
